@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>بی‌سیم هیئت</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#151f31;--line:#29364b;--muted:#9aabc2;--blue:#3986ef;--green:#20b77a;--red:#e45b65}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#14243a);font-family:Tahoma,Arial,sans-serif;color:#f5f7fb;min-height:100vh;padding:22px}
+main{max-width:760px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{font-size:22px;font-weight:700}.tag{font-size:12px;color:#b8c8dc;background:#1d2d45;padding:8px 12px;border-radius:30px}
+.card{background:#151f31;border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 12px 35px #0003}
+h1{font-size:24px;margin:4px 0 8px}p,.muted{color:var(--muted);line-height:1.9;font-size:14px}
+.status{display:flex;align-items:center;gap:9px;color:#8ce0ba;font-size:13px}.dot{width:9px;height:9px;border-radius:50%;background:var(--green)}
+.room{display:flex;justify-content:space-between;align-items:center;gap:12px}.room strong{font-size:17px}
+.mic{width:190px;height:190px;border:0;border-radius:50%;display:block;margin:22px auto;background:linear-gradient(145deg,#3986ef,#2258b6);color:white;font-size:19px;font-weight:bold;box-shadow:0 12px 40px #1c5fbd66;touch-action:none;user-select:none}
+.mic.active{background:linear-gradient(145deg,#e45b65,#a92c3a);transform:scale(.97);box-shadow:0 0 0 12px #e45b6522}
+.center{text-align:center}.hint{font-size:13px;color:#b6c4d8}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.person{background:#1c2a40;border:1px solid #30415b;padding:13px;border-radius:13px;font-size:13px}.person small{display:block;color:var(--muted);margin-top:6px}
+.pill{font-size:11px;color:#a9caff;background:#203c62;padding:5px 8px;border-radius:20px}
+.notice{border-right:3px solid #e6ad4c;padding:9px 12px;background:#2b2a25;border-radius:8px;color:#f0d6a6;font-size:12px;line-height:1.9}
+button:focus-visible{outline:3px solid #9bc5ff;outline-offset:4px}
+footer{text-align:center;color:#8192aa;font-size:11px;padding:18px}
+@media(max-width:520px){body{padding:14px}.card{padding:16px}.mic{width:170px;height:170px}}
+</style></head>
+<body><main>
+<header class="top"><div class="brand">بی‌سیم هیئت</div><span class="tag">نمونه اولیه رابط</span></header>
+<section class="card">
+<div class="status"><span class="dot"></span><span id="connection">رابط نمایشی؛ هنوز به سرور صوتی متصل نیست</span></div>
+<h1>اتاق عمومی هیئت</h1><p>ارتباط صوتی گروهی اعضا با اولویت شنیداری سرپرست و معاونان.</p>
+<div class="room"><strong>اعضای اتاق</strong><span class="pill">هدف: ۳۰ تا ۱۰۰ نفر</span></div>
+<div class="center"><button class="mic" id="ptt" aria-pressed="false">برای صحبت<br>نگه دارید</button><div class="hint" id="micState">میکروفون خاموش است</div></div>
+<div class="notice">این نسخه فقط ظاهر و رفتار دکمه را نمایش می‌دهد. ارسال و دریافت صدای واقعی، پس‌زمینه و دکمه هندزفری پس از پیاده‌سازی سرور WebRTC و اپلیکیشن‌های بومی فعال می‌شوند.</div>
+</section>
+<section class="card"><strong>نقش‌های دارای اولویت صوتی</strong><p>صدای این افراد در میکس دریافتی با سطح بالاتر پخش می‌شود؛ صدای سایر اعضا نیز باقی می‌ماند.</p><div class="people">
+<div class="person">سرپرست اصلی <small>اولویت صوتی سطح ۱</small></div>
+<div class="person">معاون اول <small>اولویت صوتی سطح ۲</small></div>
+<div class="person">معاون دوم <small>اولویت صوتی سطح ۲</small></div>
+</div></section>
+<section class="card"><strong>وضعیت امکانات</strong><div class="people" style="margin-top:12px">
+<div class="person">اتاق گروهی<small>در طراحی</small></div><div class="person">میکس هم‌زمان<small>در طراحی</small></div><div class="person">کاهش نویز<small>در طراحی</small></div><div class="person">هندزفری تک‌دکمه‌ای<small>نیازمند آزمون سخت‌افزار</small></div><div class="person">صدای پس‌زمینه<small>نیازمند اپ بومی</small></div><div class="person">اتصال مجدد<small>در طراحی</small></div>
+</div></section>
+<footer>پروژه بی‌سیم هیئت · نسخه نمایشی اولیه · بدون ضبط صدا</footer>
+</main>
+<script>
+const b=document.getElementById('ptt'),s=document.getElementById('micState');let down=false;
+function start(e){if(down)return;down=true;b.classList.add('active');b.setAttribute('aria-pressed','true');s.textContent='درخواست صحبت (نمایشی)؛ ارسال صدا هنوز فعال نیست';}
+function stop(){if(!down)return;down=false;b.classList.remove('active');b.setAttribute('aria-pressed','false');s.textContent='میکروفون خاموش است';}
+b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);start(e)});
+b.addEventListener('pointerup',stop);b.addEventListener('pointercancel',stop);b.addEventListener('lostpointercapture',stop);
+window.addEventListener('blur',stop);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+</script></body></html>
